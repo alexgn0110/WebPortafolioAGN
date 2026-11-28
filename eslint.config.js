@@ -5,11 +5,18 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import tseslint from 'typescript-eslint';
 
+// Code-quality rules checked on every push.
 export default tseslint.config(
   { ignores: ['dist', 'coverage', 'node_modules'] },
   {
     files: ['**/*.{ts,tsx}'],
-    extends: [js.configs.recommended, ...tseslint.configs.strict, jsxA11y.flatConfigs.recommended],
+    extends: [
+      js.configs.recommended,
+      // Strict TypeScript rules.
+      ...tseslint.configs.strict,
+      // Accessibility rules.
+      jsxA11y.flatConfigs.recommended,
+    ],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.browser,
@@ -19,9 +26,10 @@ export default tseslint.config(
       'react-refresh': reactRefresh,
     },
     rules: {
+      // Catches common mistakes when using React hooks.
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      // Safari/VoiceOver drops list semantics when `list-style: none`, so role="list" is intentional.
+      // role="list" is added on purpose: Safari stops reading styled lists as lists.
       'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
     },
   },

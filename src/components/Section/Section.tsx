@@ -8,7 +8,7 @@ interface SectionProps {
   children: ReactNode;
 }
 
-/** Numbered, labelled landmark used by every content section. */
+/** Shared wrapper for every section: adds the numbered title ("01. About") and the fade-in. */
 export function Section({ id, index, title, children }: SectionProps) {
   const headingId = `${id}-title`;
   return (

@@ -5,6 +5,7 @@ import { useTilt } from '../../hooks/useTilt';
 import { Section } from '../Section/Section';
 import styles from './Projects.module.css';
 
+/** Project cards with image, description, technologies and links to the code / live demo. */
 export function Projects() {
   const tilt = useTilt<HTMLElement>();
   return (

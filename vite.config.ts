@@ -2,16 +2,18 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Served from https://alexgn0110.github.io/WebPortafolioAGN/ (GitHub Pages project site)
+// Settings for the build (Vite) and the tests (Vitest).
 export default defineConfig({
+  // The site lives in a sub-folder on GitHub Pages, so every file URL starts with this path.
   base: '/WebPortafolioAGN/',
   plugins: [react()],
   build: {
+    // Modern browsers only: smaller output, no old-browser workarounds.
     target: 'es2022',
     sourcemap: false,
     rollupOptions: {
       output: {
-        // Keep the React runtime in its own long-cached chunk; app code changes don't bust it.
+        // Puts React in its own file so browsers can keep it cached between deploys.
         manualChunks(id) {
           if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'react';
         },
@@ -19,9 +21,11 @@ export default defineConfig({
     },
   },
   test: {
+    // A simulated browser so components can be rendered inside the tests.
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // Keeps readable class names in tests.
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
 });

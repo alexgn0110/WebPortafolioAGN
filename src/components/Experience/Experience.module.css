@@ -100,7 +100,7 @@
   }
 }
 
-/* Staging: an accent bar draws in on the hovered role so the eye lands on one job at a time */
+/* A colored bar appears on the left of the job you hover */
 .item::before {
   content: '';
   position: absolute;

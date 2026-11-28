@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+// Fonts bundled with the site (no request to Google Fonts).
 import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
@@ -7,10 +8,12 @@ import './styles/global.css';
 import App from './App';
 import { profile } from './data/profile';
 
+// Entry point: mounts the React app inside <div id="root"> from index.html.
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element #root not found');
 
 createRoot(container).render(
+  // StrictMode adds extra checks while developing; it does nothing in production.
   <StrictMode>
     <App />
   </StrictMode>,

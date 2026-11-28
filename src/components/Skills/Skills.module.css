@@ -13,7 +13,7 @@
     box-shadow var(--dur-base) var(--ease-out);
 }
 
-/* Follow through: the hovered group lifts on a spring curve and settles */
+/* The hovered group lifts slightly with a small bounce */
 .group:hover {
   border-color: var(--border-strong);
   transform: translateY(-3px);
@@ -22,7 +22,7 @@
     0 18px 36px -26px var(--glow);
 }
 
-/* Staging the focus: while one group is hovered, the others step back */
+/* While one group is hovered, the others fade a bit */
 @media (hover: hover) {
   .grid:has(.group:hover) .group:not(:hover) {
     opacity: 0.55;
@@ -42,7 +42,7 @@
   margin-bottom: 0.9rem;
 }
 
-/* Secondary action: a small accent rule draws out after the title on hover */
+/* A short line appears next to the title on hover */
 .title::after {
   content: '';
   height: 1px;
@@ -81,7 +81,7 @@
   border-color: var(--border-strong);
 }
 
-/* Exaggerated (but small) feedback: the hovered chip takes the accent */
+/* The hovered skill takes the accent color */
 .group .chip:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -89,10 +89,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /*
-   * Pose to pose + slow in & slow out: groups settle one after another
-   * when the section is revealed (snappy: 300ms each, 50ms apart).
-   */
+  /* Groups appear one after another when the section becomes visible */
   @keyframes settle {
     from {
       opacity: 0;
@@ -105,10 +102,7 @@
     animation-delay: calc(var(--g, 0) * 50ms);
   }
 
-  /*
-   * Moving in arcs + follow through: each chip travels on a short curve
-   * (left-and-below → slightly above → home) and overshoots a hair before settling.
-   */
+  /* Each skill enters on a small curve and settles in place */
   @keyframes chip-in {
     0% {
       opacity: 0;
@@ -129,10 +123,7 @@
     animation-delay: calc(120ms + var(--g, 0) * 50ms + var(--i, 0) * 30ms);
   }
 
-  /*
-   * Anticipation + squash & stretch on hover: the chip dips and widens slightly,
-   * then springs up a couple of pixels and rests there.
-   */
+  /* On hover, the skill dips slightly, then jumps up a couple of pixels */
   @keyframes chip-hop {
     0% {
       transform: none;
@@ -155,7 +146,7 @@
   }
 }
 
-/* Hidden piece #2 rests just past the last skills card */
+/* Position of the second hidden triangle (easter egg) */
 .grid {
   position: relative;
 }

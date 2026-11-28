@@ -1,4 +1,4 @@
-/* Gold that reads on both themes */
+/* Hidden triangles (easter egg). Gold color works on both themes. */
 .shard {
   --gold: #e9b949;
   --gold-glow: rgb(233 185 73 / 0.55);
@@ -12,7 +12,7 @@
   z-index: 1;
 }
 
-/* A faint piece: barely there until the pointer finds it */
+/* Almost invisible until the mouse passes over it */
 .shard > svg:not(.set) {
   width: 9px;
   height: 8px;
@@ -29,7 +29,7 @@
   opacity: 0.25;
 }
 
-/* Found: exaggerated (but small) feedback — it pops, turns gold and glows */
+/* Found: turns gold, grows a little and glows */
 .shard[data-found='true'] > svg:not(.set) {
   fill: var(--gold);
   opacity: 0.9;
@@ -46,7 +46,7 @@
   margin-left: 0.15rem;
 }
 
-/* The assembled set, shown in all three places once every piece is found */
+/* The three triangles joined, shown in all three spots at the end */
 .set {
   width: 16px;
   height: 14px;

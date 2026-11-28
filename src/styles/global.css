@@ -10,9 +10,9 @@
   --header-h: 64px;
 
   /*
-   * Motion system, grounded in animation principles and UX laws.
-   * Snappy timing: every UI response stays at or under 300ms.
-   * Slow in & slow out: nothing moves linearly; entrances decelerate, exits accelerate.
+   * Animation settings shared by the whole site.
+   * Durations stay between 100 and 300ms so the interface feels quick,
+   * and the curves speed up / slow down instead of moving at a constant speed.
    */
   --dur-instant: 100ms; /* hover tints, frequently used controls */
   --dur-fast: 160ms; /* presses, small state changes */
@@ -21,7 +21,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* decelerate into place */
   --ease-in: cubic-bezier(0.55, 0, 1, 0.45); /* accelerate away */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot, then settle (follow through) */
+  /* goes slightly past the target, then settles */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Legacy aliases used by components */
   --ease: var(--ease-out);
@@ -222,7 +223,7 @@ main:focus {
   box-shadow: 0 10px 24px -14px var(--glow);
 }
 
-/* Squash & stretch: a quick press compresses the button so it feels physical */
+/* Buttons shrink a little while pressed, like a real button */
 .btn:active {
   transform: translateY(0) scale(0.96);
   transition-duration: var(--dur-instant);
@@ -232,7 +233,7 @@ main:focus {
   transition: transform var(--dur-base) var(--ease-spring);
 }
 
-/* Anticipation: the arrow pulls back slightly, then shoots forward */
+/* On hover, the arrow moves back a little and then forward */
 @keyframes anticipate-right {
   0% {
     transform: translateX(0);
@@ -249,7 +250,7 @@ main:focus {
   animation: anticipate-right var(--dur-slow) var(--ease-out) forwards;
 }
 
-/* Anticipation for downloads: a small lift before dropping into place */
+/* On hover, the download icon lifts a little and then drops */
 @keyframes anticipate-down {
   0% {
     transform: translateY(0);
@@ -301,7 +302,7 @@ main:focus {
     transform var(--dur-fast) var(--ease-spring);
 }
 
-/* Bigger hit areas / Fitts's law: the clickable area extends past the visible circle */
+/* Makes the clickable area a bit bigger than the visible icon, so it's easier to hit */
 .icon-btn::after,
 .hit-area::after {
   content: '';
@@ -324,7 +325,7 @@ main:focus {
   transform: scale(0.9);
 }
 
-/* Moving in arcs + follow through: icons rotate in along a curve and overshoot before settling */
+/* Icon enters with a spin and a small bounce (used by the theme switch) */
 @keyframes swap-in {
   from {
     opacity: 0;
@@ -338,7 +339,7 @@ main:focus {
   animation: swap-in var(--dur-slow) var(--ease-spring);
 }
 
-/* Exaggerated feedback: success states pop past full size, then settle */
+/* "Pop" effect for confirmations: grows a bit too much, then settles */
 @keyframes pop {
   0% {
     transform: scale(0.4);
@@ -427,7 +428,7 @@ kbd {
 
 /* ============ Scroll reveal (progressive enhancement) ============ */
 @media (prefers-reduced-motion: no-preference) {
-  /* Staging: each section enters on its own as it reaches the viewport */
+  /* Sections start slightly lower and transparent, then slide in when visible */
   .js [data-reveal] {
     opacity: 0;
     transform: translateY(10px);

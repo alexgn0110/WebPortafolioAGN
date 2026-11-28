@@ -1,8 +1,10 @@
 <!doctype html>
+<!-- Default theme; the script in <head> replaces it with the visitor's choice. -->
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title and description shown by Google and other search results. -->
     <title>Alejandro Gutierrez Novo — Senior Frontend Engineer</title>
     <meta
       name="description"
@@ -16,7 +18,7 @@
     <meta name="theme-color" content="#0b0d12" />
     <meta name="color-scheme" content="dark light" />
 
-    <!-- Open Graph / social preview -->
+    <!-- Preview card shown when the link is shared on LinkedIn, Slack, etc. -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Alejandro Gutierrez Novo" />
     <meta property="og:title" content="Alejandro Gutierrez Novo — Senior Frontend Engineer" />
@@ -34,8 +36,10 @@
     <meta property="og:image:alt" content="Alejandro Gutierrez Novo, Senior Frontend Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Starts downloading the profile photo early, so it appears faster. -->
     <link rel="preload" as="image" href="/images/avatar.webp" type="image/webp" />
 
+    <!-- Structured data: tells search engines this page is about a person and their profiles. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -63,7 +67,10 @@
       }
     </script>
 
-    <!-- Apply the saved / system theme before first paint to avoid a flash of the wrong theme -->
+    <!--
+      Applies the saved (or system) theme before the page is drawn, so it never flashes
+      the wrong colors. Also marks that JavaScript is running, for the scroll animations.
+    -->
     <script>
       (function () {
         try {
@@ -82,6 +89,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Fallback contact info if JavaScript is disabled. -->
     <noscript>
       <p style="padding: 2rem; font-family: system-ui">
         Alejandro Gutierrez Novo — Senior Frontend Engineer. Email:

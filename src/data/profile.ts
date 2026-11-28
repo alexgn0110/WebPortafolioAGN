@@ -3,6 +3,7 @@
  * Every section renders from this typed data, so updating the CV means editing one file.
  */
 
+// Public links shown on the site (the phone number only appears in the CV).
 export interface SocialLinks {
   github: string;
   linkedin: string;
@@ -24,6 +25,7 @@ export interface Profile {
 
 export interface Experience {
   company: string;
+  // Optional short description of the company.
   companyNote?: string;
   role: string;
   start: string;
@@ -42,6 +44,7 @@ export interface Project {
   title: string;
   year: string;
   description: string;
+  // Image path inside /public.
   image: string;
   imageAlt: string;
   tags: string[];
@@ -61,10 +64,12 @@ export const profile: Profile = {
   summary:
     'I build fast, accessible and well-tested web applications with React and TypeScript. 7+ years shipping production UIs for enterprise clients and US-based SaaS teams.',
   location: 'Monterrey, Mexico',
+  // Used by the live local clock in the hero.
   timeZone: 'America/Monterrey',
   utcOffsetLabel: 'UTC-6',
   availability: 'Open to remote & hybrid roles',
   email: 'alex_guno0110@hotmail.com',
+  // CV file in /public (fixed name = stable, shareable URL).
   resumeFile: 'Alejandro-Gutierrez-Novo-Resume.pdf',
   sourceCode: 'https://github.com/alexgn0110/WebPortafolioAGN',
   links: {
@@ -78,12 +83,14 @@ export const about: string[] = [
   'I care about the details users never think about: predictable state, components that are easy to reuse, accessibility, and tests that let a team ship with confidence. I use GitHub Copilot and AI assistants daily to move faster, and I review every line they produce.',
 ];
 
+// Highlights shown in the About section.
 export const stats: Stat[] = [
   { value: '7+', label: 'years building with React' },
   { value: '80–90%', label: 'unit test coverage on current team' },
   { value: 'UTC-6', label: 'full overlap with US business hours' },
 ];
 
+// Work history, newest first (same dates and titles as the CV).
 export const experience: Experience[] = [
   {
     company: 'Tata Consultancy Services',
@@ -138,9 +145,11 @@ export const experience: Experience[] = [
   },
 ];
 
+// Older, non-frontend roles summarized in one line.
 export const earlierExperience =
   'Data Center Operations & IT Support at SISAMEX (2017–2019): servers, MySQL and Oracle EBS.';
 
+// Skills grouped in small sets so they're easy to scan.
 export const skills: SkillGroup[] = [
   { title: 'Languages', items: ['TypeScript', 'JavaScript (ES2022+)', 'HTML5', 'CSS3 / SCSS'] },
   {
@@ -153,6 +162,7 @@ export const skills: SkillGroup[] = [
   { title: 'AI-assisted development', items: ['GitHub Copilot', 'AI coding assistants'] },
 ];
 
+// Projects; the "featured" one is shown full width.
 export const projects: Project[] = [
   {
     title: 'This portfolio',
@@ -199,6 +209,7 @@ export const projects: Project[] = [
   },
 ];
 
+// Page sections in order; used by the header menu and the ⌘K menu.
 export const sections = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
@@ -207,4 +218,5 @@ export const sections = [
   { id: 'contact', label: 'Contact' },
 ] as const;
 
+// Type with the valid section ids ("about", "experience", ...).
 export type SectionId = (typeof sections)[number]['id'];

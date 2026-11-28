@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  /* Solid drawing in 3D: --tilt-x/--tilt-y are set by useTilt from the pointer position */
+  /* 3D tilt: the angles come from useTilt, based on the mouse position */
   transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition:
     transform var(--dur-base) var(--ease-out),
@@ -100,7 +100,7 @@
   align-items: center;
 }
 
-/* Keep the social-card artwork at its native 1200×630 ratio so it is never cropped */
+/* Keeps the featured image at its original proportions so it is never cut off */
 .featured .media {
   flex: 1.15;
   aspect-ratio: 1200 / 630;

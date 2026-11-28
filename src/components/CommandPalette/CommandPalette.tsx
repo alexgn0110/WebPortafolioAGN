@@ -24,7 +24,7 @@ interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   commands: Command[];
-  /** Frequency of use: once the menu has been opened, later opens skip the entrance flourish. */
+  /** True after the first open: the menu then appears without its entrance animation. */
   familiar?: boolean;
 }
 
@@ -36,6 +36,10 @@ const matches = (command: Command, query: string) => {
     .every((term) => haystack.includes(term));
 };
 
+/**
+ * ⌘K command menu: a search box with a filtered list of commands (go to section,
+ * copy email, download CV, switch theme, open links). Works fully with the keyboard.
+ */
 export function CommandPalette({ open, onClose, commands, familiar = false }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,7 +50,8 @@ export function CommandPalette({ open, onClose, commands, familiar = false }: Co
 
   const results = useMemo(() => commands.filter((c) => matches(c, query)), [commands, query]);
 
-  // Open: remember focus, lock scroll, focus the input. Close: restore everything.
+  // On open: remember where focus was, stop page scroll and focus the search box.
+  // On close: undo all of that.
   useEffect(() => {
     if (!open) return;
     returnFocusRef.current = document.activeElement as HTMLElement | null;
@@ -74,7 +79,7 @@ export function CommandPalette({ open, onClose, commands, familiar = false }: Co
   const runCommand = (command: Command | undefined) => {
     if (!command) return;
     onClose();
-    // Let the dialog unmount (and focus return) before the command scrolls or navigates.
+    // Close first, then run the command on the next frame.
     requestAnimationFrame(() => command.run());
   };
 
@@ -155,7 +160,7 @@ export function CommandPalette({ open, onClose, commands, familiar = false }: Co
                     {header}
                   </p>
                 )}
-                {/* Keyboard selection is handled by the combobox input (aria-activedescendant). */}
+                {/* Arrow keys are handled by the search box; this click handler is for the mouse. */}
                 {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events */}
                 <div
                   id={optionId(index)}

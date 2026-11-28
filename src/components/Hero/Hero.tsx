@@ -5,6 +5,7 @@ import { useLocalTime } from '../../hooks/useLocalTime';
 import { Shard } from '../../easter-egg/shards';
 import styles from './Hero.module.css';
 
+/** First screen: name, role, short summary, CV download, contact links, local time and photo. */
 export function Hero() {
   const localTime = useLocalTime(profile.timeZone);
 

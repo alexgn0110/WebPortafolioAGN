@@ -2,6 +2,7 @@ import { about, stats } from '../../data/profile';
 import { Section } from '../Section/Section';
 import styles from './About.module.css';
 
+/** "About" section: a short bio on the left and three highlight numbers on the right. */
 export function About() {
   return (
     <Section id="about" index={1} title="About">

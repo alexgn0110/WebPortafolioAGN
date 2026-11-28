@@ -1,13 +1,15 @@
 import { useEffect } from 'react';
 
 /**
- * Fades elements marked with [data-reveal] in as they enter the viewport.
- * CSS only hides them when JS is running and the user hasn't asked for reduced motion,
- * so content is never lost without JS, in print, or for motion-sensitive users.
+ * Fades sections in as you scroll to them.
+ * It adds the "is-visible" class to every [data-reveal] element when it enters the screen;
+ * the actual animation is in CSS. If the user prefers reduced motion, CSS skips it.
  */
 export function useReveal() {
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+    // Very old browsers: show everything right away.
     if (!('IntersectionObserver' in window)) {
       elements.forEach((el) => el.classList.add('is-visible'));
       return;
@@ -18,6 +20,7 @@ export function useReveal() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
+            // Each section animates only once.
             observer.unobserve(entry.target);
           }
         }

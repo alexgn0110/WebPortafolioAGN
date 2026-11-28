@@ -31,8 +31,8 @@
 }
 
 /*
- * Staging + pose to pose: the hero settles in key poses, one element at a time
- * (status → name → role → summary → actions), so the eye follows a single path.
+ * Entrance animation: each element of the first screen appears one after another
+ * (status → name → role → summary → buttons).
  */
 @keyframes pose-in {
   from {
@@ -207,7 +207,7 @@
     border-color var(--dur-base) var(--ease-out);
 }
 
-/* Moving in arcs + secondary action: the dashed orbit swings around the photo on hover */
+/* On hover, the dashed circle around the photo rotates a little */
 .portrait:hover::before {
   transform: rotate(40deg);
   border-color: var(--accent);
@@ -233,7 +233,7 @@
   }
 }
 
-/* Hidden piece #1 sits low in the hero grid, under the portrait */
+/* Position of the first hidden triangle (easter egg) */
 .shard {
   right: 7%;
   bottom: 1.25rem;

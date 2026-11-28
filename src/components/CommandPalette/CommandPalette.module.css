@@ -125,7 +125,7 @@
   }
 }
 
-/* Frequency of use: after the first open, skip the pop and just fade quickly */
+/* After the first open, the menu just fades in quickly (no pop) */
 .overlay[data-familiar='true'] {
   animation-duration: var(--dur-instant);
 }
@@ -134,7 +134,7 @@
   animation: fade var(--dur-instant) var(--ease-out);
 }
 
-/* Staging: the active option is the only element with an accent, so the eye lands there */
+/* Highlight of the selected option */
 .option {
   transition: background-color var(--dur-instant) var(--ease-out);
 }

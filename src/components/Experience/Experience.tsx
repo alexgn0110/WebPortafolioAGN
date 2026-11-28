@@ -2,6 +2,7 @@ import { earlierExperience, experience } from '../../data/profile';
 import { Section } from '../Section/Section';
 import styles from './Experience.module.css';
 
+/** Work history as a timeline: dates, role, company, highlights and technologies. */
 export function Experience() {
   return (
     <Section id="experience" index={2} title="Experience">

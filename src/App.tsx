@@ -27,6 +27,9 @@ import { useTheme } from './hooks/useTheme';
 import { useReveal } from './hooks/useReveal';
 import { ShardsProvider } from './easter-egg/shards';
 
+// Main component: holds the shared state (theme, command menu) and renders the page sections in order.
+
+// Icon shown next to each section in the command menu.
 const SECTION_ICONS = {
   about: <FiUser />,
   experience: <FiBriefcase />,
@@ -35,7 +38,7 @@ const SECTION_ICONS = {
   contact: <FiMail />,
 } as const;
 
-/** Postel's law: Spanish (and casual) search terms map to the same sections. */
+// Extra search words (including Spanish) so the command menu finds sections more easily.
 const SECTION_KEYWORDS = {
   about: 'acerca sobre mi bio',
   experience: 'experiencia trabajo jobs career',
@@ -44,12 +47,13 @@ const SECTION_KEYWORDS = {
   contact: 'contacto email correo hire',
 } as const;
 
+// Shows "⌘K" on Mac and "Ctrl K" everywhere else.
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
-  // Frequency of use: after the first time, the menu opens without the entrance flourish.
+  // After the first time, the menu opens without its entrance animation.
   const [paletteFamiliar, setPaletteFamiliar] = useState(false);
   useReveal();
 
@@ -59,7 +63,7 @@ export default function App() {
     setPaletteFamiliar(true);
   }, []);
 
-  // ⌘K / Ctrl+K toggles the command menu from anywhere.
+  // Opens/closes the command menu with ⌘K or Ctrl+K.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
@@ -71,12 +75,15 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Everything you can do from the command menu: navigate, actions and links.
   const commands = useMemo<Command[]>(() => {
     const goTo = (id: string) => () => {
       document.getElementById(id)?.scrollIntoView();
+      // Updates the URL (#section) without adding a browser history entry.
       history.replaceState(null, '', `#${id}`);
     };
     return [
+      // One "go to section" command per section.
       ...sections.map(({ id, label }) => ({
         id: `go-${id}`,
         label,
@@ -91,6 +98,7 @@ export default function App() {
         group: 'Actions',
         icon: <FiCopy />,
         keywords: 'contact mail clipboard',
+        // Copies the email to the clipboard.
         run: () => void navigator.clipboard?.writeText(profile.email),
       },
       {
@@ -99,6 +107,7 @@ export default function App() {
         group: 'Actions',
         icon: <FiDownload />,
         keywords: 'resume curriculum',
+        // Creates a temporary download link and clicks it.
         run: () => {
           const link = document.createElement('a');
           link.href = asset(profile.resumeFile);
@@ -114,6 +123,7 @@ export default function App() {
         keywords: 'theme dark light mode appearance',
         run: toggleTheme,
       },
+      // External links open in a new, isolated tab.
       {
         id: 'github',
         label: 'GitHub',
@@ -142,7 +152,9 @@ export default function App() {
   const shortcutLabel = isMac ? '⌘K' : 'Ctrl K';
 
   return (
+    // Shared state for the hidden easter egg (its pieces live in different sections).
     <ShardsProvider>
+      {/* Lets keyboard users jump straight to the content. */}
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -153,6 +165,7 @@ export default function App() {
         shortcutLabel={shortcutLabel}
       />
       <main id="main" tabIndex={-1}>
+        {/* Anchor for the logo's "back to top" link. */}
         <span id="top" />
         <Hero />
         <About />

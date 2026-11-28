@@ -7,6 +7,7 @@ interface FooterProps {
   shortcutLabel: string;
 }
 
+/** Footer: copyright, link to the source code, ⌘K hint and social links. */
 export function Footer({ shortcutLabel }: FooterProps) {
   return (
     <footer className={styles.footer}>

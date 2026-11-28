@@ -19,6 +19,7 @@ const tidyField = (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) =>
   field.value = cleanField(field.name, field.value);
 };
 
+/** Contact section: email with a copy button, LinkedIn link and a form that sends through EmailJS. */
 export function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>('idle');
@@ -49,10 +50,10 @@ export function Contact() {
       field.value = cleanField(field.name, field.value);
     }
 
-    // Doherty threshold: the button reacts on the same frame; the network can take its time.
+    // Shows "Sending…" right away, before the email service answers.
     setStatus('sending');
     try {
-      // Loaded on demand so the email SDK never weighs on the initial page load.
+      // The email library is only downloaded when someone sends a message.
       const { sendForm } = await import('@emailjs/browser');
       await sendForm(EMAILJS.serviceId, EMAILJS.templateId, form, { publicKey: EMAILJS.publicKey });
       setStatus('sent');
@@ -82,11 +83,11 @@ export function Contact() {
               onClick={copyEmail}
               aria-label={copied ? 'Email copied' : 'Copy email address'}
             >
-              {/* Exaggerated feedback: the check pops past full size, then settles */}
+              {/* The check mark "pops" to confirm the copy. */}
               <span key={String(copied)} className={copied ? 'pop-in' : undefined}>
                 {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
               </span>
-              {/* Secondary action: a small bubble backs up the main confirmation */}
+              {/* Small "Copied" bubble above the button. */}
               {copied && (
                 <span className={styles.copiedBubble} aria-hidden="true">
                   Copied
@@ -111,7 +112,7 @@ export function Contact() {
           ref={formRef}
           className={`card ${styles.form} ${shake ? styles.shake : ''}`}
           onSubmit={onSubmit}
-          // Exaggerated feedback: a short shake makes a blocked submit impossible to miss.
+          // The form shakes if the browser blocks sending because a field is invalid.
           onInvalidCapture={() => setShake(true)}
           onAnimationEnd={() => setShake(false)}
         >

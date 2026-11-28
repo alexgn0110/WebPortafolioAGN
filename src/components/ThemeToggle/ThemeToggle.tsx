@@ -6,6 +6,7 @@ interface ThemeToggleProps {
   onToggle: () => void;
 }
 
+/** Sun/moon button that switches between light and dark theme. */
 export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   const next = theme === 'dark' ? 'light' : 'dark';
   return (
@@ -16,7 +17,7 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >
-      {/* Keyed by theme so the swap animation (arc + follow through) replays on every toggle */}
+      {/* Changing the key re-creates the icon, so its spin animation plays on every switch. */}
       <span key={theme} className="swap-in" aria-hidden="true">
         {theme === 'dark' ? <FiSun /> : <FiMoon />}
       </span>

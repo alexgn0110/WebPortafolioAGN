@@ -2,11 +2,9 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import styles from './shards.module.css';
 
 /**
- * A small hidden easter egg: three faint triangles live in the hero, the skills
- * section and the footer. Hovering each one lights it up; once all three are
- * found they assemble into a single golden triangle of three next to the footer
- * copyright. Decorative only, so it stays out of the tab order and the
- * accessibility tree.
+ * Hidden easter egg: three faint triangles in the hero, the skills section and the footer.
+ * Hovering one turns it gold. When all three are found, each spot shows the three
+ * triangles joined together. It is decorative only (hidden from screen readers and Tab).
  */
 
 export type ShardId = 'hero' | 'skills' | 'footer';
@@ -56,7 +54,7 @@ const Triangle = () => (
   </svg>
 );
 
-/** The three pieces assembled: each one flies in from its own side, then a soft glow. */
+/** The three triangles joined: each one slides in from its own side, then glows. */
 const AssembledSet = () => (
   <svg className={styles.set} viewBox="0 0 20 18" data-triforce="complete" focusable="false">
     <polygon className={styles.top} points="10,0 15,9 5,9" />
@@ -65,10 +63,7 @@ const AssembledSet = () => (
   </svg>
 );
 
-/**
- * One hidden piece. Lights up (and stays lit) the first time the pointer passes over it.
- * Once all three are found, every piece transforms into the assembled set in place.
- */
+/** One hidden triangle. Turns gold when the mouse passes over it; becomes the full set at the end. */
 export function Shard({ id, className = '' }: { id: ShardId; className?: string | undefined }) {
   const { found, find, complete } = useShards();
   return (
@@ -85,7 +80,7 @@ export function Shard({ id, className = '' }: { id: ShardId; className?: string 
   );
 }
 
-/** Footer slot: the piece sits inline, right after the copyright line. */
+/** The footer triangle, placed inline after the copyright text. */
 export function FooterShard() {
   return <Shard id="footer" className={styles.inline} />;
 }

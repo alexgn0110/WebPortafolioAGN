@@ -4,9 +4,10 @@ import { Section } from '../Section/Section';
 import { Shard } from '../../easter-egg/shards';
 import styles from './Skills.module.css';
 
-/** Index variables drive the staggered entrance in CSS (no JS animation). */
+/** Passes the position of each group/chip to CSS, so they can appear one after another. */
 const order = (name: '--g' | '--i', value: number) => ({ [name]: value }) as CSSProperties;
 
+/** Skills grouped by category; the entrance and hover animations live in the CSS file. */
 export function Skills() {
   return (
     <Section id="skills" index={3} title="Skills">

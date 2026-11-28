@@ -1,7 +1,6 @@
 /**
- * EmailJS client-side configuration.
- * These IDs are designed to be public (EmailJS restricts usage by allowed origins),
- * so they live in code rather than in a secret store.
+ * EmailJS settings used by the contact form to send emails directly from the browser.
+ * These IDs are meant to be public (EmailJS only accepts requests from allowed sites).
  */
 export const EMAILJS = {
   serviceId: 'service_fzk2vml',

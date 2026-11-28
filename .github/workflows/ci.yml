@@ -1,12 +1,15 @@
+# Runs the quality checks automatically on every push and pull request.
 name: CI
 
 on:
   push:
   pull_request:
 
+# Read-only access is all this workflow needs.
 permissions:
   contents: read
 
+# Cancels an older run when a newer push arrives.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -19,8 +22,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
+          # Same Node version as local development (.nvmrc).
           node-version-file: .nvmrc
           cache: npm
+      # Installs the exact versions from package-lock.json.
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck

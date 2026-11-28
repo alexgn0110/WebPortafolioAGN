@@ -15,6 +15,10 @@ interface HeaderProps {
 
 const sectionIds = sections.map((s) => s.id);
 
+/**
+ * Top bar that stays visible while scrolling: logo, section links,
+ * the ⌘K button and the theme switch. On phones the links move into the ⌘K menu.
+ */
 export function Header({ theme, onToggleTheme, onOpenPalette, shortcutLabel }: HeaderProps) {
   const active = useActiveSection(sectionIds);
   const [scrolled, setScrolled] = useState(false);
